@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marksheet - Smart Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import from Google Fonts for a classic feel */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .marksheet-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+        }
+
+        .heading {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+
+        .table-marks {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+        .table-marks th, .table-marks td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .table-marks th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .summary-card {
+            background-color: #eff6ff;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .summary-item {
+            margin-bottom: 1rem;
+        }
+
+        .feedback-box {
+            background-color: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-4 sm:p-8">
+
+<div class="marksheet-card">
+
+    <div class="heading text-center">
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">Academic Marksheet</h1>
+        <p class="text-lg text-gray-600">Generated on: <span id="generationDate"></span></p>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-item">
+            <span class="info-label">Student Name</span>
+            <span class="info-value" id="studentName"  th:text="${student.name}">john</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Roll Number</span>
+            <span class="info-value" id="rollNumber" th:text="${student.rollNumber}"></span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Date of Birth</span>
+            <span class="info-value" id="dob" th:text="${student.dob}">-</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">School Name</span>
+            <span class="info-value" id="schoolName" th:text="${student.schoolName}"></span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Gender</span>
+            <span class="info-value" id="gender"  th:text="${student.gender}"></span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value" id="email"  th:text="${student.email}">.doe@example.com</span>
+        </div>
+    </div>
+
+    <table class="table-marks">
+        <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Max Marks</th>
+            <th>Grade</th>
+            <th>Remarks</th>
+        </tr>
+        </thead>
+        <tbody id="subjectTableBody">
+            <tr th:each="Mark: ${marks}">
+                <td> <span data-th-text="${Mark.subject}"></span></td>
+               <td> <span data-th-text="${Mark.marks}"></span></td>
+               <td> <span data-th-text="${Mark.maxMarks}"></span></td>
+               <td> <span data-th-text="${Mark.grade}"></span></td>
+               <td><span data-th-text="${Mark.remark}"></span></td>
+
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="summary-card">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Overall Performance</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="summary-item">
+                <p class="text-sm font-medium text-gray-600">Total Marks</p>
+                <p class="text-2xl font-bold text-gray-900" id="totalMarks" data-th-text="${totalMarks}"></p>
+            </div>
+            <div class="summary-item">
+                <p class="text-sm font-medium text-gray-600">Percentage</p>
+                <p class="text-2xl font-bold text-gray-900" id="percentage" data-th-text="${totalMaxMarks}">0%</p>
+            </div>
+            <div class="summary-item">
+                <p class="text-sm font-medium text-gray-600">Final Grade</p>
+                <p class="text-4xl font-bold text-gray-900" id="finalGrade"  th:class="${totalGrade=='F'} ? 'text-red-700' : 'text-grade-700'" data-th-text="${totalGrade}">N/A</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback-box">
+        <h3 class="text-lg font-bold mb-2">Feedback</h3>
+        <p id="feedbackText">Great effort and excellent results! Keep up the good work and continue to strive for excellence in all subjects.</p>
+    </div>
+
+    <div class="mt-8 flex justify-center space-x-4">
+        <a th:href="@{'/results/input'}" href="" class="px-3 text-white py-1 bg-blue-700 rounded">View Another Result</a>
+        <button onclick="printMarksheet()"  class="px-3 text-white py-1 bg-red-700 rounded">Print</button>
+    </div>
+
+
+</div>
+<script>
+    function printMarksheet(){
+        window.print();
+    }
+</script>
+</body>
+</html>

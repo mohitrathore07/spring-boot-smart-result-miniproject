@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Smart Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<!-- Success Container -->
+<div class="flex items-center justify-center h-screen">
+    <div class="bg-white p-10 rounded-2xl shadow-lg text-center max-w-md">
+
+        <!-- Success Icon -->
+        <div class="flex justify-center mb-6">
+            <svg class="w-16 h-16 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2l4-4m5 2a9 9 0 11-18 0a9 9 0 0118 0z"/>
+            </svg>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-2xl font-bold text-gray-800 mb-3">Student Added Successfully!</h1>
+
+        <!-- Message -->
+        <p class="text-gray-600 mb-6">The student details and marks have been saved successfully in the system.</p>
+
+        <!-- Buttons -->
+        <div class="flex flex-col gap-3">
+            <a href="/admin/add-student"
+               class="w-full py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">
+                ➕ Add Another Student
+            </a>
+
+            <a href="/admin/dashboard"
+               class="w-full py-3 bg-gray-200 text-gray-800 rounded-lg shadow hover:bg-gray-300 transition">
+                ⬅ Back to Dashboard
+            </a>
+        </div>
+        <div>
+            <h3>result success: <span th:text="${studentId}"></span>
+            </h3>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

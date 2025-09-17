@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Result - Smart Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #f0f4f8; /* A classic, light background */
+        }
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-10 rounded-xl shadow-2xl w-full max-w-xl mx-auto transform transition-all duration-500 hover:scale-105">
+
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-extrabold text-gray-800 mb-2">View Your Result</h1>
+        <p class="text-lg text-gray-500">Enter your Roll Number to see your academic performance.</p>
+    </div>
+
+    <form th:action="@{'/results/viewresult'}" method="post" id="resultForm" class="space-y-6">
+        <div>
+            <label name="rollNumber" for="rollNumber" class="block text-sm font-medium text-gray-700">Roll Number</label>
+            <div class="mt-1">
+                <input type="text" name="rollNumber" id="rollNumber" placeholder="e.g., 12345678" class="block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition duration-300 sm:text-lg">
+            </div>
+        </div>
+
+        <div>
+            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                Get Result
+            </button>
+        </div>
+    </form>
+
+    <div id="resultDisplay" class="mt-8 hidden">
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Student Result</h2>
+        <div class="bg-indigo-50 p-6 rounded-lg shadow-inner">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">Name:</p>
+                    <p id="studentName" class="text-lg font-semibold text-gray-900">-</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">Roll Number:</p>
+                    <p id="studentRoll" class="text-lg font-semibold text-gray-900">-</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">Grade:</p>
+                    <p id="studentGrade" class="text-lg font-semibold text-gray-900">-</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-gray-500">Status:</p>
+                    <p id="studentStatus" class="text-lg font-semibold text-gray-900">-</p>
+                </div>
+            </div>
+
+            <div class="mt-6 border-t pt-4 border-indigo-200">
+                <h3 class="text-lg font-bold text-gray-700 mb-2">Subjects</h3>
+                <ul id="subjectsList" class="space-y-2">
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
